@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>poidh·smart — use poidh from your smart wallet</title>
+<meta name="description" content="Paste a poidh draft, connect a Safe, ERC-4337 or EIP-7702 smart wallet, and fund + manage the bounty. Non-custodial, no poidh contract changes, winning NFT delivered to your smart wallet.">
+<meta property="og:title" content="poidh·smart — poidh for smart wallets">
+<meta property="og:description" content="Safe / ERC-4337 / EIP-7702 wallets can finally create and manage poidh bounties. Paste a draft URL, connect, make it happen.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://georgeonweb3.github.io/poidh-smart-wallet/">
+<meta property="og:image" content="https://georgeonweb3.github.io/poidh-smart-wallet/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://georgeonweb3.github.io/poidh-smart-wallet/assets/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0f14'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle'%3E%F0%9F%93%B8%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#0b0f14;--card:#121922;--card2:#0f151e;--line:#223041;--txt:#eef4fb;--mut:#93a7bb;--acc:#ffd166;--acc2:#4cc9f0;--ok:#3ddc97;--bad:#ff6b6b;--r:16px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#17324a 0,transparent 60%),radial-gradient(700px 400px at 0 0,#2a2110 0,transparent 55%),var(--bg);color:var(--txt);font:16px/1.55 -apple-system,Segoe UI,Roboto,Inter,Helvetica,Arial,sans-serif}
+a{color:var(--acc2)}header,main,footer{max-width:1080px;margin:auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:22px;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.5px}.logo span{color:var(--acc)}
+.pill{border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--mut);font-size:13px;background:rgba(18,25,34,.7)}
+.hero{padding:44px 0 10px}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:0 0 14px;letter-spacing:-1.5px}
+.hero h1 em{color:var(--acc);font-style:normal}.hero p{color:var(--mut);font-size:18px;max-width:720px;margin:0}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 6px}.badge{font-size:13px;border:1px solid var(--line);background:var(--card);padding:6px 11px;border-radius:999px;color:#cfe0ef}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.card h2{margin:0 0 6px;font-size:19px}.step{color:var(--acc);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:1.2px}
+.mut{color:var(--mut);font-size:14px}label{display:block;font-size:13px;color:var(--mut);margin:14px 0 6px}
+input,textarea,select{width:100%;background:#0a0f16;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:11px 12px;font:inherit;font-size:15px}
+textarea{min-height:110px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{background:var(--acc);color:#191203;border:0;border-radius:11px;padding:12px 16px;font-weight:800;font-size:15px;cursor:pointer;margin-top:14px}
+button.secondary{background:transparent;color:var(--txt);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
+button.small{padding:8px 12px;font-size:13px;margin-top:8px}
+.out{margin-top:14px;border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:14px;display:none;word-break:break-word}
+.out.show{display:block}.ok{color:var(--ok)}.bad{color:var(--bad)}.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0 22px}@media(max-width:820px){.flow{grid-template-columns:1fr 1fr}}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14px}.flow b{color:var(--acc);display:block;margin-bottom:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+footer{color:var(--mut);font-size:14px;padding:26px 20px 44px}
+details{margin-top:12px}summary{cursor:pointer;color:var(--acc2)}
+.claim{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">poidh<span>·smart</span> 📸</div>
+  <div class="pill">Base · Arbitrum · non-custodial · <a href="https://poidh.xyz/base/bounty/1608" target="_blank" rel="noopener">built for poidh bounty #1608</a></div>
+</header>
+<main>
+  <section class="hero">
+    <h1>Your smart wallet can<br>finally run a <em>poidh bounty.</em></h1>
+    <p>Paste a poidh draft URL, connect your Safe, ERC-4337 or EIP-7702 wallet, and make it happen — fund it, confirm the winner, and get the winning NFT delivered into your smart wallet. No poidh contract changes. No custodian.</p>
+    <div class="badges"><span class="badge">🔐 Non-custodial</span><span class="badge">⚡ EIP-7702 direct path</span><span class="badge">🛡️ Safe / ERC-4337 delegate path</span><span class="badge">🖼️ NFT → your smart wallet</span><span class="badge">↩️ Refunds → your smart wallet</span></div>
+  </section>
+
+  <div class="flow">
+    <div><b>1 · Paste draft</b>Any <span class="mono">poidh.xyz/d/…</span> draft URL. We read it from IPFS.</div>
+    <div><b>2 · Connect</b>We detect your account type on-chain: 7702, contract wallet, or EOA.</div>
+    <div><b>3 · Fund &amp; create</b>7702 goes direct. Safe/4337 funds a signer only you can re-derive.</div>
+    <div><b>4 · Confirm winner</b>Accept the claim; the NFT is transferred into your smart wallet.</div>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <div class="step">Step 1 — Draft</div>
+      <h2>Paste a poidh draft URL</h2>
+      <label>Draft URL or IPFS CID</label>
+      <input id="draftUrl" value="https://poidh.xyz/d/bafkreibk5inddzrd6obxrrc4jlih3icpdsoperai7w3a2upak72fhjkgkm">
+      <button id="loadDraft">Load draft</button>
+      <button class="secondary" id="blankDraft">Start blank</button>
+      <div class="out" id="draftOut"></div>
+      <label>Title</label><input id="title" placeholder="Bounty title">
+      <label>Description</label><textarea id="desc" placeholder="What should claimants do?"></textarea>
+      <div class="row">
+        <div><label>Amount (ETH, min 0.001)</label><input id="amount" value="0.004" inputmode="decimal"></div>
+        <div><label>Type</label><select id="btype"><option value="open">Open (others can co-fund)</option><option value="solo">Solo (only you fund)</option></select></div>
+      </div>
+      <div class="row">
+        <div><label>Chain</label><select id="chain"><option value="8453">Base</option><option value="42161">Arbitrum One</option></select></div>
+        <div><label>Gas buffer for delegate (ETH)</label><input id="gasBuf" value="0.00008" inputmode="decimal"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="step">Step 2 — Wallet</div>
+      <h2>Connect your smart wallet</h2>
+      <p class="mut">Works with any EIP-1193 wallet: MetaMask Smart Account (EIP-7702), Safe, Coinbase Smart Wallet, Ambire, Rabby and other ERC-4337 accounts.</p>
+      <button id="connect">Connect wallet</button>
+      <div class="out" id="walletOut"></div>
+      <details><summary>Why does poidh need this at all?</summary>
+        <p class="mut">PoidhV3 creation enforces <span class="mono">msg.sender == tx.origin</span> (<span class="mono">ContractsCannotCreateBounties</span>) so contract issuers can't become NFT sinks. A Safe calling <span class="mono">createSoloBounty</span> always reverts. But only <em>creation</em> is gated — accepting, cancelling and <span class="mono">withdrawTo</span> are not. So: an EIP-7702 account <em>is</em> its own origin and creates directly with zero intermediary. A contract wallet funds a deterministic delegate signer whose key is derived from your own signature in this browser — never sent anywhere, re-derivable any time — and every asset (NFT, refunds, leftover gas) is routed back to your smart wallet.</p>
+      </details>
+      <div class="step" style="margin-top:22px">Step 3 — Create</div>
+      <h2>Fund &amp; create the bounty</h2>
+      <p class="mut" id="createHint">Connect first — we'll pick the safest path for your account type automatically.</p>
+      <button id="create" disabled>Create bounty</button>
+      <div class="out" id="createOut"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="step">Step 4 — Manage</div>
+    <h2>Manage a bounty &amp; confirm the winner</h2>
+    <p class="mut">Enter the on-chain bounty id (shown after creation). We load its claims from the PoidhV3 contract. Confirming a winner accepts the claim and, on the delegate path, immediately transfers the winning NFT into your smart wallet.</p>
+    <div class="row">
+      <div><label>On-chain bounty id</label><input id="bountyId" placeholder="e.g. 622" inputmode="numeric"></div>
+      <div><label>&nbsp;</label><button class="secondary" id="loadBounty" style="margin-top:0;width:100%">Load bounty &amp; claims</button></div>
+    </div>
+    <div class="out" id="manageOut"></div>
+    <div id="claims"></div>
+    <div>
+      <button class="secondary small" id="cancelBtn">Cancel bounty (refund → smart wallet)</button>
+      <button class="secondary small" id="sweepBtn">Sweep delegate leftovers → smart wallet</button>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <div class="step">Live on Base</div>
+    <h2>Latest poidh bounties</h2>
+    <p class="mut">Read straight from the PoidhV3 contract (<span class="mono">0x5555…1719</span>) — the same contract this app creates on.</p>
+    <div id="live"><p class="mut">Loading…</p></div>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <div class="step">Trust model</div>
+    <h2>What you are (and aren't) trusting</h2>
+    <table>
+      <tr><th>Path</th><th>Intermediary</th><th>Who can move funds</th><th>NFT destination</th></tr>
+      <tr><td><b>EIP-7702</b></td><td>None</td><td>Only your smart EOA</td><td>Your smart EOA, natively</td></tr>
+      <tr><td><b>Safe / ERC-4337</b></td><td>Delegate signer derived from your signature, in-browser only</td><td>Only whoever can produce that signature (you)</td><td>Transferred to your smart wallet on acceptance</td></tr>
+    </table>
+    <p class="mut">The delegate is funded with exactly the bounty amount plus a small gas buffer — never more. Its key is never stored or transmitted; sign the same message again to re-derive it and recover anything left. Full architecture, limitations and end-to-end proof: <a href="https://github.com/georgeonweb3/poidh-smart-wallet" target="_blank" rel="noopener">github.com/georgeonweb3/poidh-smart-wallet</a>.</p>
+  </section>
+</main>
+<footer>
+  poidh·smart is an independent, open-source compatibility layer. Built for <a href="https://poidh.xyz/base/bounty/1608">poidh bounty #1608 — “Build a smart wallet-friendly poidh frontend”</a>. Not affiliated with poidh. Always verify amounts in your wallet before signing.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const POIDH="0x5555Fa783936C260f77385b4E153B9725feF1719";
+const CHAINS={8453:{name:"Base",rpc:"https://base-rpc.publicnode.com",explorer:"https://basescan.org",hex:"0x2105"},
+42161:{name:"Arbitrum One",rpc:"https://arb1.arbitrum.io/rpc",explorer:"https://arbiscan.io",hex:"0xa4b1"}};
+const ABI=[
+"function createSoloBounty(string,string) payable","function createOpenBounty(string,string) payable",
+"function acceptClaim(uint256,uint256)","function submitClaimForVote(uint256,uint256)","function resolveVote(uint256)",
+"function cancelSoloBounty(uint256)","function cancelOpenBounty(uint256)","function withdrawTo(address)",
+"function pendingWithdrawals(address) view returns (uint256)","function poidhNft() view returns (address)",
+"function getBounties(uint256) view returns (tuple(uint256 id,address issuer,string name,string description,uint256 amount,address claimer,uint256 createdAt,uint256 claimId)[])",
+"function bounties(uint256) view returns (uint256,address,string,string,uint256,address,uint256,uint256)",
+"function getClaimsByBountyId(uint256,uint256) view returns (tuple(uint256 id,address issuer,uint256 bountyId,address bountyIssuer,string name,string description,uint256 createdAt,bool accepted)[])",
+"function getParticipants(uint256) view returns (address[],uint256[])",
+"event BountyCreated(uint256 indexed id,address indexed issuer,string name,string description,uint256 amount,uint256 createdAt,bool isOpenBounty,uint256 round)"];
+const NFT_ABI=["function ownerOf(uint256) view returns (address)","function transferFrom(address,address,uint256)"];
+let account=null,provider=null,signer=null,acctKind=null,delegate=null,delegateWallet=null;
+const chainId=()=>Number($("chain").value);
+const rpc=()=>new ethers.JsonRpcProvider(CHAINS[chainId()].rpc);
+const short=a=>a?a.slice(0,6)+"…"+a.slice(-4):"";
+function show(id,html){const e=$(id);e.innerHTML=html;e.classList.add("show");}
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- draft ---------- */
+$("loadDraft").onclick=async()=>{
+  const raw=$("draftUrl").value.trim();
+  const m=raw.match(/(baf[a-z0-9]{20,})/i); if(!m){show("draftOut",'<span class="bad">No IPFS CID found in that URL.</span>');return;}
+  const cid=m[1]; show("draftOut","Fetching draft from IPFS…");
+  const gws=["https://gateway.pinata.cloud/ipfs/","https://ipfs.io/ipfs/","https://dweb.link/ipfs/"];
+  for(const g of gws){ try{
+    const r=await fetch(g+cid); if(!r.ok) continue; const d=await r.json();
+    if(d.type!=="poidh-bounty-draft") throw new Error("not a poidh draft");
+    $("title").value=d.title||""; $("desc").value=d.description||"";
+    if(d.amount) $("amount").value=d.amount;
+    $("btype").value=d.isOpenBounty?"open":"solo";
+    if(d.chain==="arbitrum") $("chain").value="42161"; if(d.chain==="base") $("chain").value="8453";
+    show("draftOut",`<span class="ok">Draft loaded ✓</span> “${esc(d.title)}” · ${esc(d.amount)} ETH · ${d.isOpenBounty?"open":"solo"} · ${esc(d.chain)}<br><span class="mut">Creator ${short(d.creator)} · CID <span class="mono">${cid.slice(0,18)}…</span> — edit anything before creating.</span>`);
+    return;
+  }catch(e){} }
+  show("draftOut",'<span class="bad">Could not fetch that draft from IPFS gateways. Check the URL and retry.</span>');
+};
+$("blankDraft").onclick=()=>{$("title").value="";$("desc").value="";show("draftOut","Blank draft — write your own title and description.");};
+
+/* ---------- wallet + detection ---------- */
+async function detectKind(addr){
+  const code=await rpc().getCode(addr);
+  if(code==="0x") return {kind:"eoa",label:"EOA"};
+  if(code.toLowerCase().startsWith("0xef0100")) return {kind:"7702",label:"EIP-7702 smart EOA",impl:"0x"+code.slice(8)};
+  return {kind:"contract",label:"Smart contract wallet (Safe / ERC-4337)"};
+}
+$("connect").onclick=async()=>{
+  if(!window.ethereum){show("walletOut",'<span class="bad">No EIP-1193 wallet found. Open this page in MetaMask, Rabby, Ambire, Coinbase Wallet, or your Safe-connected browser.</span>');return;}
+  try{
+    provider=new ethers.BrowserProvider(window.ethereum);
+    await provider.send("eth_requestAccounts",[]);
+    const net=await provider.getNetwork();
+    if(Number(net.chainId)!==chainId()){
+      try{await window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:CHAINS[chainId()].hex}]});}
+      catch(e){show("walletOut",`<span class="bad">Please switch your wallet to ${CHAINS[chainId()].name} and reconnect.</span>`);return;}
+      provider=new ethers.BrowserProvider(window.ethereum);
+    }
+    signer=await provider.getSigner(); account=await signer.getAddress();
+    const bal=await rpc().getBalance(account);
+    const det=await detectKind(account); acctKind=det.kind;
+    let extra="";
+    if(det.kind==="7702") extra=`<br><span class="ok">Direct path:</span> your account is its own tx origin, so poidh creation works natively. No intermediary, NFT lands here. <span class="mut">Delegated to <span class="mono">${short(det.impl)}</span></span>`;
+    if(det.kind==="contract") extra=`<br><span class="ok">Delegate path:</span> poidh creation reverts for contract callers, so we'll derive a signer from your signature, fund it with exactly the bounty + gas buffer, and route the NFT + refunds back here.`;
+    if(det.kind==="eoa") extra=`<br>Plain EOA — direct path. (Upgrade to a smart account with EIP-7702 in your wallet and this app keeps working, no changes needed.)`;
+    show("walletOut",`<span class="ok">Connected ✓</span> <span class="mono">${account}</span><br>${det.label} · ${ethers.formatEther(bal)} ETH on ${CHAINS[chainId()].name}${extra}`);
+    $("create").disabled=false;
+    $("createHint").textContent=det.kind==="contract"
+      ?"One signature to derive your delegate, one transfer from your smart wallet to fund it, then creation happens automatically."
+      :"One transaction from your account creates and funds the bounty.";
+  }catch(e){show("walletOut",'<span class="bad">'+esc(e.shortMessage||e.message)+"</span>");}
+};
+
+/* ---------- delegate derivation ---------- */
+async function deriveDelegate(){
+  if(delegateWallet) return delegateWallet;
+  const msg=`poidh-smart delegate v1\nsmartWallet: ${account.toLowerCase()}\nchainId: ${chainId()}\n\nSigning derives a poidh bounty signer that only you control. It never leaves this browser. Sign the identical message later to recover it.`;
+  const sig=await signer.signMessage(msg);
+  // HKDF-style expansion; reject out-of-range scalars by rehashing with a counter.
+  const N=BigInt("0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141");
+  let key=ethers.keccak256(ethers.toUtf8Bytes("poidh-smart-delegate:"+sig));
+  for(let i=0;BigInt(key)===0n||BigInt(key)>=N;i++) key=ethers.keccak256(ethers.toUtf8Bytes(key+":"+i));
+  delegateWallet=new ethers.Wallet(key,rpc()); delegate=delegateWallet.address;
+  return delegateWallet;
+}
+
+/* ---------- create ---------- */
+$("create").onclick=async()=>{
+  const title=$("title").value.trim(),desc=$("desc").value.trim();
+  let amount; try{amount=ethers.parseEther($("amount").value.trim());}catch(e){show("createOut",'<span class="bad">Invalid amount.</span>');return;}
+  if(!title||!desc){show("createOut",'<span class="bad">Load a draft or write a title + description first.</span>');return;}
+  if(amount<ethers.parseEther("0.001")){show("createOut",'<span class="bad">poidh minimum bounty is 0.001 ETH.</span>');return;}
+  $("create").disabled=true;
+  try{
+    const fn=$("btype").value==="open"?"createOpenBounty":"createSoloBounty";
+    let tx;
+    if(acctKind==="contract"){
+      show("createOut","Sign to derive your delegate signer…");
+      const dw=await deriveDelegate();
+      const need=amount+ethers.parseEther($("gasBuf").value.trim()||"0.00008");
+      const have=await rpc().getBalance(delegate);
+      if(have<need){
+        show("createOut",`Delegate <span class="mono">${short(delegate)}</span> derived. Approve funding it with exactly ${ethers.formatEther(need-have)} ETH from your smart wallet…`);
+        const fund=await signer.sendTransaction({to:delegate,value:need-have});
+        show("createOut",`Funding tx sent: <a target="_blank" href="${CHAINS[chainId()].explorer}/tx/${fund.hash}">${short(fund.hash)}</a> — waiting…`);
+        await fund.wait();
+      }
+      const c=new ethers.Contract(POIDH,ABI,dw);
+      show("createOut","Delegate funded ✓ Creating bounty on poidh…");
+      tx=await c[fn](title,desc,{value:amount});
+    }else{
+      const c=new ethers.Contract(POIDH,ABI,signer);
+      show("createOut","Confirm creation in your wallet…");
+      tx=await c[fn](title,desc,{value:amount});
+    }
+    const rc=await tx.wait();
+    const iface=new ethers.Interface(ABI); let id=null;
+    for(const log of rc.logs){try{const p=iface.parseLog(log);if(p&&p.name==="BountyCreated")id=p.args.id.toString();}catch(e){}}
+    if(id) $("bountyId").value=id;
+    show("createOut",`<span class="ok">Bounty created ✓</span> on-chain id <b>${id??"?"}</b> · <a target="_blank" href="${CHAINS[chainId()].explorer}/tx/${tx.hash}">tx ${short(tx.hash)}</a>${id?` · <a target="_blank" href="https://poidh.xyz/${chainId()===8453?"base":"arbitrum"}/bounty/${Number(id)+986}">view on poidh</a>`:""}<br><span class="mut">Manage it below — confirming a winner delivers the NFT to ${acctKind==="contract"?"your smart wallet":"your account"}.</span>`);
+  }catch(e){show("createOut",'<span class="bad">'+esc(e.shortMessage||e.reason||e.message)+"</span>");}
+  $("create").disabled=false;
+};
+
+/* ---------- manage ---------- */
+async function issuerSigner(bounty){
+  if(account&&bounty[1].toLowerCase()===account.toLowerCase()) return {s:signer,via:"direct"};
+  const dw=await deriveDelegate();
+  if(bounty[1].toLowerCase()===delegate.toLowerCase()) return {s:dw,via:"delegate"};
+  throw new Error("Connected wallet (and its delegate) is not this bounty's issuer ("+short(bounty[1])+").");
+}
+$("loadBounty").onclick=async()=>{
+  const id=$("bountyId").value.trim(); if(!id){show("manageOut",'<span class="bad">Enter a bounty id.</span>');return;}
+  show("manageOut","Loading from contract…"); $("claims").innerHTML="";
+  try{
+    const c=new ethers.Contract(POIDH,ABI,rpc());
+    const b=await c.bounties(BigInt(id));
+    const claims=(await c.getClaimsByBountyId(BigInt(id),0)).filter(x=>x.issuer!=="0x0000000000000000000000000000000000000000");
+    const done=b[5]!=="0x0000000000000000000000000000000000000000";
+    show("manageOut",`<b>${esc(b[2])}</b> · ${ethers.formatEther(b[4])} ETH · issuer <span class="mono">${short(b[1])}</span> · ${done?"finalized":"accepting claims"} · ${claims.length} claim(s)`);
+    $("claims").innerHTML=claims.map(cl=>`<div class="claim"><b>#${cl.id} ${esc(cl.name)}</b> <span class="mut">by ${short(cl.issuer)}${cl.accepted?" · accepted ✓":""}</span><br><span class="mut">${esc(cl.description).slice(0,240)}</span>${!done&&!cl.accepted?`<br><button class="small" onclick="confirmWinner(${id},${cl.id})">Confirm winner → NFT to my smart wallet</button>`:""}</div>`).join("")||'<p class="mut">No claims yet.</p>';
+  }catch(e){show("manageOut",'<span class="bad">'+esc(e.shortMessage||e.message)+"</span>");}
+};
+window.confirmWinner=async(bountyId,claimId)=>{
+  if(!account){show("manageOut",'<span class="bad">Connect your wallet first.</span>');return;}
+  try{
+    const read=new ethers.Contract(POIDH,ABI,rpc());
+    const b=await read.bounties(BigInt(bountyId));
+    const {s,via}=await issuerSigner(b);
+    const c=new ethers.Contract(POIDH,ABI,s);
+    const [parts]=await read.getParticipants(BigInt(bountyId));
+    show("manageOut",parts.length>1?"Open bounty with contributors: starting the vote (issuer weight auto-YES)…":"Accepting claim…");
+    let tx;
+    if(parts.length>1){ tx=await c.submitClaimForVote(BigInt(bountyId),BigInt(claimId)); await tx.wait();
+      show("manageOut","Vote started. After the voting period, anyone can resolve it — then use “Deliver NFT” if it landed with your delegate."); return; }
+    tx=await c.acceptClaim(BigInt(bountyId),BigInt(claimId)); await tx.wait();
+    let note="Claim accepted ✓ payout credited to the claimant (minus 2.5% protocol fee).";
+    if(via==="delegate"){
+      const nftAddr=await read.poidhNft(); const nft=new ethers.Contract(nftAddr,NFT_ABI,delegateWallet);
+      const owner=await nft.ownerOf(BigInt(claimId));
+      if(owner.toLowerCase()===delegate.toLowerCase()){
+        show("manageOut",note+" Transferring the winning NFT to your smart wallet…");
+        const t2=await nft.transferFrom(delegate,account,BigInt(claimId)); await t2.wait();
+        note+=` <span class="ok">NFT #${claimId} delivered to your smart wallet ${short(account)} ✓</span>`;
+      }else note+=` NFT owner is now ${short(owner)}.`;
+    }else note+=` <span class="ok">NFT #${claimId} is in your account ✓</span>`;
+    show("manageOut",note);
+  }catch(e){show("manageOut",'<span class="bad">'+esc(e.shortMessage||e.reason||e.message)+"</span>");}
+};
+$("cancelBtn").onclick=async()=>{
+  const id=$("bountyId").value.trim(); if(!id||!account){show("manageOut",'<span class="bad">Connect and enter a bounty id.</span>');return;}
+  try{
+    const read=new ethers.Contract(POIDH,ABI,rpc()); const b=await read.bounties(BigInt(id));
+    const {s,via}=await issuerSigner(b); const c=new ethers.Contract(POIDH,ABI,s);
+    const [parts]=await read.getParticipants(BigInt(id));
+    const tx=parts.length?await c.cancelOpenBounty(BigInt(id)):await c.cancelSoloBounty(BigInt(id)); await tx.wait();
+    let note="Bounty cancelled ✓ refund credited as pending withdrawal.";
+    if(via==="delegate"){
+      const pend=await read.pendingWithdrawals(delegate);
+      if(pend>0n){const t2=await c.withdrawTo(account);await t2.wait();note+=` <span class="ok">${ethers.formatEther(pend)} ETH withdrawn to your smart wallet ✓</span>`;}
+    }
+    show("manageOut",note);
+  }catch(e){show("manageOut",'<span class="bad">'+esc(e.shortMessage||e.reason||e.message)+"</span>");}
+};
+$("sweepBtn").onclick=async()=>{
+  if(!account||acctKind!=="contract"){show("manageOut",'<span class="bad">Sweep applies to the Safe / ERC-4337 delegate path.</span>');return;}
+  try{
+    const dw=await deriveDelegate(); const read=new ethers.Contract(POIDH,ABI,rpc());
+    const pend=await read.pendingWithdrawals(delegate); let notes=[];
+    if(pend>0n){const c=new ethers.Contract(POIDH,ABI,dw);const t=await c.withdrawTo(account);await t.wait();notes.push(ethers.formatEther(pend)+" ETH pending → smart wallet");}
+    const bal=await rpc().getBalance(delegate); const keep=ethers.parseEther("0.00002");
+    if(bal>keep){const t=await dw.sendTransaction({to:account,value:bal-keep});await t.wait();notes.push(ethers.formatEther(bal-keep)+" ETH leftover gas → smart wallet");}
+    show("manageOut",notes.length?'<span class="ok">Swept ✓</span> '+notes.join(" · "):"Nothing to sweep — delegate is clean.");
+  }catch(e){show("manageOut",'<span class="bad">'+esc(e.shortMessage||e.message)+"</span>");}
+};
+
+/* ---------- live bounties ---------- */
+(async()=>{
+  try{
+    const c=new ethers.Contract(POIDH,ABI,new ethers.JsonRpcProvider(CHAINS[8453].rpc));
+    const bs=(await c.getBounties(0)).filter(b=>b.issuer!=="0x0000000000000000000000000000000000000000");
+    $("live").innerHTML="<table><tr><th>Bounty</th><th>Amount</th><th>Issuer</th><th>Status</th></tr>"+
+      bs.map(b=>`<tr><td><a target="_blank" href="https://poidh.xyz/base/bounty/${Number(b.id)+986}">${esc(b.name).slice(0,64)}</a></td><td>${ethers.formatEther(b.amount)} ETH</td><td class="mono">${short(b.issuer)}</td><td>${b.claimer==="0x0000000000000000000000000000000000000000"?"open":"finalized"}</td></tr>`).join("")+"</table>";
+  }catch(e){$("live").innerHTML='<p class="mut">Live read unavailable right now (RPC). The app itself is unaffected.</p>';}
+})();
+</script>
+</body>
+</html>
